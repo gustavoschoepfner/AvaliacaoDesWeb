@@ -1,0 +1,176 @@
+:root {
+  --bg: #f1f1f6;
+  --card: #ffffff;
+  --border: #e3e3ea;
+  --text: #1a1a1f;
+  --muted: #5c5c69;
+  --blue: #2f5be7;
+  --gray: #e6e8f0;
+  --red-bg: #f9dcdc;
+  --red-text: #b3261e;
+  --green: #1b7a3d;
+}
+
+* {
+  box-sizing: border-box; /* padding não aumenta a largura dos elementos */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+header h1 {
+  margin: 6px 0 8px;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+/* Caixas brancas com borda arredondada */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.card h2 {
+  margin: 6px 0 18px;
+  font-size: 1.3rem;
+}
+
+/* Campos lado a lado; no celular quebram para baixo sozinhos */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.field input {
+  padding: 10px 12px;
+  border: 1px solid #cfd0da;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.field select {
+  padding: 10px 12px;
+  border: 1px solid #cfd0da;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+.field input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* Botões */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+button.secondary {
+  background: var(--gray);
+  color: var(--text);
+}
+
+button.danger {
+  background: var(--red-bg);
+  color: var(--red-text);
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+/* Mensagem de retorno da API */
+.feedback {
+  min-height: 1.2em;
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.feedback.success { color: var(--green); }
+.feedback.error   { color: var(--red-text); }
+
+.field select:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-state {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty-state[hidden] {
+  display: none;
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de estoque</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Painel de controle de estoque</h1>
+            <p>Cadastre produtos, registre movimentações e acompanhe o estoque.</p>
+        </header>
+
+        <section class="card">
+            <h2>Cadastrar produto</h2>
+            <div class="fields">
+                <label class="field">
+                    <span>Nome do produto</span>
+                    <input type="text" id="novoProduto" placeholder="Ex.: Notebook" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Estoque inicial</span>
+                    <input type="number" id="estoqueInicial" min="0" step="any" value="0">
+                </label>
+                <label class="field">
+                    <span>Responsável</span>
+                    <input type="text" id="responsavelCadastro" placeholder="Ex.: João da Silva" autocomplete="off">
+                </label>
+            </div>
+            <div class="actions">
+                <button class="primary" type="button" onclick="cadastrarProduto()">Cadastrar produto</button>
+            </div>
+            <p class="feedback" id="resultadoCadastro" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h2>Registrar movimentação</h2>
+            <div class="fields">
+                <label class="field">
+                    <span>Produto</span>
+                    <select id="produtoMovimentacao">
+                        <option value="">Selecione um produto</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Tipo de movimentação</span>
+                    <select id="tipoMovimentacao">
+                        <option value="">Selecione</option>
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída">Saída</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Quantidade</span>
+                    <input type="number" id="quantidadeMovimentacao" min="0.01" step="any" placeholder="Ex.: 10">
+                </label>
+                <label class="field">
+                    <span>Responsável</span>
+                    <input type="text" id="responsavelMovimentacao" placeholder="Ex.: João da Silva" autocomplete="off">
+                </label>
+            </div>
+            <div class="actions">
+                <button class="primary" type="button" onclick="registrarMovimentacao()">Registrar movimentação</button>
+            </div>
+            <p class="feedback" id="resultadoMovimentacao" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h2>Editar ou excluir movimentação</h2>
+            <div class="fields">
+                <label class="field">
+                    <span>ID da movimentação</span>
+                    <input type="number" id="idMovimentacao" min="1" step="1" placeholder="ID mostrado no histórico">
+                </label>
+                <label class="field">
+                    <span>Produto</span>
+                    <select id="produtoMovimentacaoEditada">
+                        <option value="">Selecione um produto</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Tipo de movimentação</span>
+                    <select id="tipoMovimentacaoEditada">
+                        <option value="">Selecione</option>
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída">Saída</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Quantidade</span>
+                    <input type="number" id="quantidadeMovimentacaoEditada" min="0.01" step="any" placeholder="Ex.: 10">
+                </label>
+                <label class="field">
+                    <span>Responsável</span>
+                    <input type="text" id="responsavelMovimentacaoEditada" placeholder="Ex.: João da Silva" autocomplete="off">
+                </label>
+            </div>
+            <div class="actions">
+                <button class="secondary" type="button" onclick="buscarMovimentacao()">Buscar movimentação</button>
+                <button class="primary" type="button" onclick="atualizarMovimentacao()">Salvar alterações</button>
+                <button class="danger" type="button" onclick="excluirMovimentacao()">Excluir movimentação</button>
+            </div>
+            <p class="feedback" id="resultadoEdicaoMovimentacao" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h2>Buscar, editar ou excluir produto</h2>
+            <div class="fields">
+                <label class="field">
+                    <span>ID do produto</span>
+                    <input type="number" id="idProduto" min="1" step="1" placeholder="ID gerado pelo sistema">
+                </label>
+                <label class="field">
+                    <span>Novo nome do produto</span>
+                    <input type="text" id="nomeProdutoEditado" placeholder="Digite o novo nome" autocomplete="off">
+                </label>
+            </div>
+            <div class="actions">
+                <button class="secondary" type="button" onclick="buscarProduto()">Buscar produto</button>
+                <button class="primary" type="button" onclick="atualizarNomeProduto()">Salvar nome</button>
+                <button class="danger" type="button" onclick="excluirProduto()">Excluir produto</button>
+            </div>
+            <p class="feedback" id="resultadoProduto" role="status"></p>
+        </section>
+
+        <section class="card">
+            <h2>Histórico de movimentações</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data e hora</th>
+                            <th>ID da movimentação</th>
+                            <th>ID do produto</th>
+                            <th>Produto</th>
+                            <th>Movimentação</th>
+                            <th>Quantidade</th>
+                            <th>Responsável</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logMovimentacoes"></tbody>
+                </table>
+            </div>
+            <p class="empty-state" id="logVazio">Nenhuma movimentação registrada.</p>
+        </section>
+
+        <section class="card">
+            <h2>Estoque completo</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID do produto</th>
+                            <th>Produto</th>
+                            <th>Total de entradas</th>
+                            <th>Total de saídas</th>
+                            <th>Estoque atual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaEstoque"></tbody>
+                </table>
+            </div>
+            <p class="empty-state" id="estoqueVazio">Nenhum produto cadastrado.</p>
+        </section>
+    </main>
+
+    <script src="scripts/index.js"></script>
+</body>
+</html>
